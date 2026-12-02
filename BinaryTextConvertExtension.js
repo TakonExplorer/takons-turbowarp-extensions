@@ -78,4 +78,6 @@
 			}
 		}
 	}
+	
+	Scratch.extensions.register(new bittxtcnvrt());
 })(Scratch);
