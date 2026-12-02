@@ -56,11 +56,11 @@
 		}
 		
 		totxt(args) {
-			const binary = Scratch.Cast.toString(args.BYTE).replace(/\s+/g, ' ');
+			const binary = Scratch.Cast.toString(args.BYTE).replace(/\s+/g);
 			const byteDat = binary.match(/.{1,8}/g) || [];
 			return byteDat
 				.map(byte => String.fromCharCode(parseInt(byte, 2)))
-				.join(' ');
+				.join('');
 		}
 		
 		tobit(args) {
@@ -72,10 +72,9 @@
 		
 		tobitsep(args) {
 			const text = args.TXT
-			return Array.from(text); {
+			return Array.from(text)
 				text.map(char => char.charCodeAt(0).toString(2).padStart(8, '0'))
 				.join(' ');
-			}
 		}
 	}
 	
