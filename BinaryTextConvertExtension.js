@@ -17,10 +17,10 @@
 						// To make it text
 						opcode: 'totxt',
 						blockType: Scratch.BlockType.REPORTER,
-						text: '[BYTE] converted to text'
+						text: '[BYTE] converted to text',
 						arguments: {
 							BYTE: {
-								type: Scratch.ArguementType.NUMBER
+								type: Scratch.ArguementType.NUMBER,
 								defaultValue: '010010000110010101101100011011000110111100100000010101110110111101110010011011000110010000100001'
 							}
 						}
@@ -29,10 +29,10 @@
 						// To make it binary with the bytes smashed together
 						opcode: 'tobit',
 						blockType: Scratch.BlockType.REPORTER,
-						text: '[TXT] converted to binary'
+						text: '[TXT] converted to binary',
 						arguments: {
 							TXT: {
-								type: Scratch.ArguementType.NUMBER
+								type: Scratch.ArguementType.NUMBER,
 								defaultValue: 'Hello World!'
 							}
 						}
@@ -43,10 +43,10 @@
 						// or edit the extension if you must
 						opcode: 'tobitsep',
 						blockType: Scratch.BlockType.REPORTER,
-						text: '[TXT] converted to binary w/ separated bytes'
+						text: '[TXT] converted to binary w/ separated bytes',
 						arguments: {
 							TXT: {
-								type: Scratch.ArguementType.NUMBER
+								type: Scratch.ArguementType.NUMBER,
 								defaultValue: 'Hello World!'
 							}
 						}
@@ -60,23 +60,22 @@
 			const byteDat = binary.match(/.{1,8}/g) || [];
 			return byteDat
 				.map(byte => String.fromCharCode(parseInt(byte, 2)))
-				.join(' ");
+				.join(' ');
 		}
 		}
 		
-		tobit(args) {
+		tobit(args); {
 			const text = args.TXT
 			return text.replace(text, function(char) {
 				return char.charCodeAt(0).toString(2).padStart(8, '0')
 			})
 		}
 		
-		tobitsep(args) {
+		tobitsep(args); {
 			const text = args.TXT
-			return Array.from(text) {
-				.map(char.charCodeAt(0).toString(2).padStart(8, '0'))
+			return Array.from(text); {
+				text.map(char => char.charCodeAt(0).toString(2).padStart(8, '0'))
 				.join(' ');
 			}
 		}
-	}
 })(Scratch);
