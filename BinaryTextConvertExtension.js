@@ -63,14 +63,14 @@
 				.join(' ');
 		}
 		
-		tobit(args); {
+		tobit(args) {
 			const text = args.TXT
 			return text.replace(text, function(char) {
 				return char.charCodeAt(0).toString(2).padStart(8, '0')
 			})
 		}
 		
-		tobitsep(args); {
+		tobitsep(args) {
 			const text = args.TXT
 			return Array.from(text); {
 				text.map(char => char.charCodeAt(0).toString(2).padStart(8, '0'))
