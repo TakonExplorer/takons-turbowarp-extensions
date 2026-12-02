@@ -1,6 +1,6 @@
 // Made by TakonExplorer
 // Convert between text and binary
-// V0
+// V0.whatever
 // May do ternary if possible and want to
 // My JavaScript knowledge is low so this was build via TurboWarp Docs, Stack Overflow, Techie Delight, and xjavascript.com
 // Goal was functionality, not reputation, may recode later
@@ -65,7 +65,7 @@
 		
 		tobit(args) {
 			const text = args.TXT
-			return text.replace(text, function(char) {
+			return text.replace(/./g, function(char) {
 				return char.charCodeAt(0).toString(2).padStart(8, '0')
 			})
 		}
