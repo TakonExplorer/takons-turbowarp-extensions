@@ -17,7 +17,7 @@
 						// To make it text
 						opcode: 'totxt',
 						blockType: Scratch.BlockType.REPORTER,
-						text: '[BYTE] converted to text',
+						text: '[BYTE] converted to text(NO SEPARATE BYTES!)',
 						arguments: {
 							BYTE: {
 								type: Scratch.ArgumentType.NUMBER,
@@ -73,7 +73,7 @@
 		tobitsep(args) {
 			const text = args.TXT
 			return Array.from(text)
-				text.map(char => char.charCodeAt(0).toString(2).padStart(8, '0'))
+				.map(char => char.charCodeAt(0).toString(2).padStart(8, '0'))
 				.join(' ');
 		}
 	}
