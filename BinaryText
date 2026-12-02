@@ -1,0 +1,82 @@
+// Made by TakonExplorer
+// Convert between text and binary
+// V0
+// May do ternary if possible and want to
+// My JavaScript knowledge is low so this was build via TurboWarp Docs, Stack Overflow, Techie Delight, and xjavascript.com
+// Goal was functionality, not reputation, may recode later
+(function(Scratch) {
+	'use strict';
+
+	class BitTxtConvert {
+		getInfo()  {
+			return {
+				id: 'bittxtcnvrt',
+				name: 'BinaryText',
+				blocks: [
+					{
+						// To make it text
+						opcode: 'totxt',
+						blockType: Scratch.BlockType.REPORTER,
+						text: '[BYTE] converted to text'
+						arguments: {
+							BYTE: {
+								type: Scratch.ArguementType.NUMBER
+								defaultValue: '010010000110010101101100011011000110111100100000010101110110111101110010011011000110010000100001'
+							}
+						}
+					},
+					{
+						// To make it binary with the bytes smashed together
+						opcode: 'tobit',
+						blockType: Scratch.BlockType.REPORTER,
+						text: '[TXT] converted to binary'
+						arguments: {
+							TXT: {
+								type: Scratch.ArguementType.NUMBER
+								defaultValue: 'Hello World!'
+							}
+						}
+					},
+					{
+						// In case for some reason the bytes need to be split up
+						// Use JSON to get a different delimiter if you need it
+						// or edit the extension if you must
+						opcode: 'tobitsep',
+						blockType: Scratch.BlockType.REPORTER,
+						text: '[TXT] converted to binary w/ separated bytes'
+						arguments: {
+							TXT: {
+								type: Scratch.ArguementType.NUMBER
+								defaultValue: 'Hello World!'
+							}
+						}
+					}
+				]
+			};
+		}
+		
+		totxt(args) {
+			const binary = Scratch.Cast.toString(args.BYTE).replace(/./g, ' ');
+			const byteDat = binary.match(/.{1,8}/g) || [];
+			return byteDat
+				.map(byte => String.fromCharCode(parseInt(byte, 2)))
+				.join(' ");
+		}
+		}
+		
+		tobit(args) {
+			const text = args.TXT
+			return text.replace(text, function(char) {
+				return char.charCodeAt(0).toString(2).padStart(8, '0')
+			})
+		}
+		
+		tobitsep(args) {
+			const text = args.TXT
+			return Array.from(text) {
+				.map(char.charCodeAt(0).toString(2).padStart(8, '0'))
+				.join(' ');
+			}
+		}
+	}
+})(Scratch);
