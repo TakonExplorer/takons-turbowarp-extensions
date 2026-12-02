@@ -62,7 +62,6 @@
 				.map(byte => String.fromCharCode(parseInt(byte, 2)))
 				.join(' ');
 		}
-		}
 		
 		tobit(args); {
 			const text = args.TXT
@@ -78,4 +77,5 @@
 				.join(' ');
 			}
 		}
+	}
 })(Scratch);
