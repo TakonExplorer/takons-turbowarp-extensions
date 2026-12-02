@@ -79,5 +79,5 @@
 		}
 	}
 	
-	Scratch.extensions.register(new BitTxtCnvrt());
+	Scratch.extensions.register(new BitTxtConvert());
 })(Scratch);
