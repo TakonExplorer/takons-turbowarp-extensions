@@ -20,7 +20,7 @@
 						text: '[BYTE] converted to text',
 						arguments: {
 							BYTE: {
-								type: Scratch.ArguementType.NUMBER,
+								type: Scratch.ArgumentType.NUMBER,
 								defaultValue: '010010000110010101101100011011000110111100100000010101110110111101110010011011000110010000100001'
 							}
 						}
@@ -32,7 +32,7 @@
 						text: '[TXT] converted to binary',
 						arguments: {
 							TXT: {
-								type: Scratch.ArguementType.NUMBER,
+								type: Scratch.ArgumentType.NUMBER,
 								defaultValue: 'Hello World!'
 							}
 						}
@@ -46,7 +46,7 @@
 						text: '[TXT] converted to binary w/ separated bytes',
 						arguments: {
 							TXT: {
-								type: Scratch.ArguementType.NUMBER,
+								type: Scratch.ArgumentType.NUMBER,
 								defaultValue: 'Hello World!'
 							}
 						}
