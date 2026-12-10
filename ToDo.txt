@@ -1,4 +1,2 @@
-Make DataText
-change BinaryText to have prefixes
-allow BinaryText to detect DataText for more blocks?
+allow BinaryText to detect DataText for more blocks
 uhh...
