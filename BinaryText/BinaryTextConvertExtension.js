@@ -7,10 +7,10 @@
 (function(Scratch) {
 	'use strict';
 
-	class BitTxtConvert {
+	class TEBitTxtConvert {
 		getInfo()  {
 			return {
-				id: 'bittxtcnvrt',
+				id: 'tebittxt',
 				name: 'BinaryText',
 				blocks: [
 					{
@@ -56,27 +56,27 @@
 		}
 		
 		totxt(args) {
-			const binary = Scratch.Cast.toString(args.BYTE).replace(/\s+/g);
-			const byteDat = binary.match(/.{1,8}/g) || [];
+			const binaryDat = Scratch.Cast.toString(args.BYTE).replace(/\s+/g);
+			const byteDat = binaryDat.match(/.{1,8}/g) || [];
 			return byteDat
 				.map(byte => String.fromCharCode(parseInt(byte, 2)))
 				.join('');
 		}
 		
 		tobit(args) {
-			const text = args.TXT
-			return text.replace(/./g, function(char) {
+			const textDat = args.TXT
+			return textDat.replace(/./g, function(char) {
 				return char.charCodeAt(0).toString(2).padStart(8, '0')
 			})
 		}
 		
 		tobitsep(args) {
-			const text = args.TXT
-			return Array.from(text)
+			const textDat = args.TXT
+			return Array.from(textDat)
 				.map(char => char.charCodeAt(0).toString(2).padStart(8, '0'))
 				.join(' ');
 		}
 	}
 	
-	Scratch.extensions.register(new BitTxtConvert());
+	Scratch.extensions.register(new TEBitTxtConvert());
 })(Scratch);
