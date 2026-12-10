@@ -1,0 +1,3 @@
+Make DataText
+change BinaryText to have prefixes
+uhh...
