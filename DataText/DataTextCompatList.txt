@@ -1,0 +1,13 @@
+Compatibles:
+  TurboWarpNitroBolt
+  LibreKitten
+  AmpMod
+  PenguinMod
+Incompatibles:
+  Scratch(duh)
+Tested on:
+  Windows
+Untested:
+  Linux
+  MacOS
+  SteamOS
