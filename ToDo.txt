@@ -1,2 +1,2 @@
-allow BinaryText to detect DataText for more blocks
+Make BinaryText and DataText more customized
 uhh...
